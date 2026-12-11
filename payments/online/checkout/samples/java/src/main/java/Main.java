@@ -20,7 +20,8 @@ public class Main {
         staticFiles.externalLocation(
                 Paths.get("public").toAbsolutePath().toString());
         ConektaAuthenticator.getInstance();
-        ConektaAuthenticator.setCredentials("key_sOouZsGD76D896uwt8mbLX0", "");
+        // Tu llave privada: panel.conekta.com > Desarrolladores > API Keys. Nunca la subas al repositorio.
+        ConektaAuthenticator.setCredentials(System.getenv("CONEKTA_PRIVATE_KEY"), "");
 
 
         post("/create-checkout", (request, response) -> {
